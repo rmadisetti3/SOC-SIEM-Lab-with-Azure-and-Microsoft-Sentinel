@@ -1,8 +1,10 @@
 # SOC-SIEM-Lab-with-Azure-and-Microsoft-Sentinel
 
-- Create a Resource Group in region in which Azure tools are located
+- Create a Resource Group by selecting Azure subscription, name, and region.
 
-- Create a Virtual Network with the appropriate default subnet 10.0.0.0/16 or 10.1.0.0/16
+<img width="1216" height="947" alt="image" src="https://github.com/user-attachments/assets/aeb0c510-eb8e-4e45-a525-4d8dc8283d22" />
+
+- Create a Virtual Network with the appropriate default subnet 10.0.0.0/16 or 10.1.0.0/16.
 
 <img width="1579" height="788" alt="image" src="https://github.com/user-attachments/assets/14d4de55-53b5-4ff1-9f86-e306e6b9e373" />
 
@@ -14,7 +16,7 @@
 
 <img width="1364" height="950" alt="image" src="https://github.com/user-attachments/assets/a6efb116-452f-4566-af76-27309e79f318" />
 
-- Change the OS disk type to Standard HDD (locally redudant storage)
+- Change the OS disk type to Standard HDD (locally redudant storage).
 
 <img width="1499" height="950" alt="image" src="https://github.com/user-attachments/assets/b8be3007-0249-4136-84d2-fccac37b990a" />
 
@@ -34,7 +36,7 @@
 
 <img width="958" height="26" alt="image" src="https://github.com/user-attachments/assets/556bf330-00cf-4ba2-bac4-01e4d72d8cae" />
 
-- Head to Settings -> Inbound Security Rules and create this exact rule (Priority: 100, Name: DANGER_AllowAnyCustomAnyInbound, Port Ranges: *, Protocol, Source, Destination: Any, Action: Allow)
+- Head to Settings -> Inbound Security Rules and create this exact rule (Priority: 100, Name: DANGER_AllowAnyCustomAnyInbound, Port Ranges: *, Protocol, Source, Destination: Any, Action: Allow).
 
 <img width="1918" height="916" alt="image" src="https://github.com/user-attachments/assets/44b1a71e-31f9-41f7-ad17-4f3a604e578f" />
 
@@ -46,14 +48,34 @@ Once logged in, type "wf.msc" in the search bar next to the Windows Logo to open
 
 <img width="899" height="662" alt="image" src="https://github.com/user-attachments/assets/93fb43dd-e5ec-4820-9d52-9f3c4ed504c6" />
 
+- Log out of the VM. Go to Microsoft Remote Desktop and intentionally fail to log into the VM with the user name "employee" three times. These actions will be saved in Event Viewer under the event ID 4625 as Audit Failures. Log back into the VM with the correct credentials and observe the failed login attempts in Event Viewer.
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/32bebb34-abe4-4ec5-a413-0381540aaf06" />
 
+- Navigate to Log Analytics workspace in Azure and create one connected to your resource group.
 
-<img width="1736" height="854" alt="image" src="https://github.com/user-attachments/assets/a7abeb7b-d59f-4b9d-86f9-53c16718412a" />
+<img width="1543" height="942" alt="image" src="https://github.com/user-attachments/assets/0df202f8-e50b-4ec2-b463-155892d990b4" />
 
-<img width="1778" height="310" alt="image" src="https://github.com/user-attachments/assets/d0ff9376-782f-4937-a95b-1900e922ad45" />
+- Navigate to the Microsoft Sentinel tab and add it to the Log Analytics workspace that was just created.
 
-<img width="1915" height="913" alt="image" src="https://github.com/user-attachments/assets/ac7fd0e9-68a5-4729-91a8-2ece67b81d3e" />
+<img width="1910" height="956" alt="image" src="https://github.com/user-attachments/assets/f47030df-8d83-47a4-a87f-a1e615450a47" />
 
+- Click on the Log Analytics workspace in Sentinel and under Content Management -> Content hub, search for "Windows Security" and install the Windows Security Events package.
+
+<img width="1917" height="920" alt="image" src="https://github.com/user-attachments/assets/5d4789a9-7ed8-4f27-830b-218e4186cf64" />
+
+- After the install, click Manage and select "Windows Security Events via AMA" and click "Open connector page".
+  
 <img width="1916" height="919" alt="image" src="https://github.com/user-attachments/assets/840dcb07-53f3-4cea-949f-3f184a85c5f7" />
+
+- Select "Create data collection rule". Name the rule and select the correct subscription and resource group.
+
+<img width="1918" height="951" alt="image" src="https://github.com/user-attachments/assets/5dc41740-f5ec-4716-8f59-a44ef450adc4" />
+
+- Expand the subscription and the resource group to select the virtual machine then Review + create.
+
+<img width="1911" height="920" alt="image" src="https://github.com/user-attachments/assets/4e1d8d6c-1413-4dfb-9127-1c234352d301" />
+
+- Navigate back to Log Analytics workspaces. Select the corresponding workspace and go to "Logs". Change the Mode of the query to KQL mode and type "SecurityEvent" in the query then Run. If there are no events generated, that is completely normal. Now, all security events will be logged here. Please take a break for about 30 minutes - 1 hour to allow logs to generate for the honey pot.
+
+<img width="1915" height="949" alt="image" src="https://github.com/user-attachments/assets/5d8c96e4-94fc-461f-8816-7f4e33082175" />
