@@ -79,3 +79,20 @@ Once logged in, type "wf.msc" in the search bar next to the Windows Logo to open
 - Navigate back to Log Analytics workspaces. Select the corresponding workspace and go to "Logs". Change the Mode of the query to KQL mode and type "SecurityEvent" in the query then Run. If there are no events generated, that is completely normal. Now, all security events will be logged here. Please take a break for about 30 minutes - 1 hour to allow logs to generate for the honey pot.
 
 <img width="1915" height="949" alt="image" src="https://github.com/user-attachments/assets/5d8c96e4-94fc-461f-8816-7f4e33082175" />
+
+- Now that sufficient time has passed. Enter these lines of KQL into the query in order to display all attempted and failed logon attempts to the VM.
+<br />```SecurityEvent``` <br />
+```| where EventID == 4625``` <br />
+```| project TimeGenerated, Account, Computer, EventID, Activity, IpAddress ``` <br />
+
+<img width="1916" height="950" alt="image" src="https://github.com/user-attachments/assets/bfd31bb4-2e27-428e-ac0b-e19588d6502f" />
+
+- Next, we will geolocate all of the IP addresses that attempted to log on to the VM. Please download this geoip file ([geoip-summarized.csv](https://drive.google.com/file/d/1PdrIzWmicOL41lOASefelNo49kqz8QWg/view?usp=sharing)). Then, navigate to Microsoft Sentinel -> Configuration -> Watchlist. Fill in the Name and Alias as "geoip".
+
+<img width="1366" height="948" alt="image" src="https://github.com/user-attachments/assets/ecf37c38-4388-42c9-b7d3-2c8d018a0f9e" />
+
+- Upload the downloaded .csv file and choose the SearchKey as "network". Click Review + create. Wait for the upload to finish.
+
+<img width="1915" height="952" alt="image" src="https://github.com/user-attachments/assets/922e8afe-1ae5-4f77-a71e-99949c71ca97" />
+
+
