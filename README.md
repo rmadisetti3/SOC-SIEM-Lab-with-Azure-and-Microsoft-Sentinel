@@ -1,5 +1,27 @@
 # SOC-SIEM-Lab-with-Azure-and-Microsoft-Sentinel
 
+### Lab Architecture and Overview
+This lab demonstrates a cloud-based SOC workflow using Azure virtual machines as a honeypot combined with Microsoft Sentinel for centralized SIEM and log analysis. You will deploy an Azure VM, deliberately weaken its network and OS protections to generate security events, forward those events to a Log Analytics workspace, and ingest them into Sentinel. Using Kusto Query Language (KQL) and a geo-IP watchlist, the lab teaches log enrichment and geolocation of attacker IPs to create actionable threat intelligence. Finally, you will build a Sentinel workbook to visualize attacker activity on an interactive attack map and document findings for remediation and monitoring. 
+
+
+
+---
+
+- **Steps**:
+  - Setting up a Azure virtual machine (VM) as Honey Pot.
+  - Logging into the VM and inspecting logs
+  - Log Forwarding and KQL
+  - Log Enrichment and Finding Location Data
+  - Attack Map Creation
+
+- **Tools Used**:
+  - Azure VM Service
+  - Microsoft Sentinel
+  
+---
+
+### Lab Walkthrough
+
 - Create a Resource Group by selecting Azure subscription, name, and region.
 
 <img width="1216" height="947" alt="image" src="https://github.com/user-attachments/assets/aeb0c510-eb8e-4e45-a525-4d8dc8283d22" />
