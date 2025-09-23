@@ -95,4 +95,25 @@ Once logged in, type "wf.msc" in the search bar next to the Windows Logo to open
 
 <img width="1915" height="952" alt="image" src="https://github.com/user-attachments/assets/922e8afe-1ae5-4f77-a71e-99949c71ca97" />
 
+- Proceed back to Log Analytics workspace and enter this KQL query to identify the attackers' locations.
+<br />```let GeoIPDB_FULL = _GetWatchlist("geoip");``` <br />
+```let WindowsEvents = SecurityEvent``` <br />
+```| where EventID == 4625``` <br />
+```| order by TimeGenerated desc``` <br />
+```| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network);``` <br />
+```WindowsEvents``` <br />
+```| project TimeGenerated, Account, Computer, AttackerIp = IpAddress, cityname, countryname, latitude, longitude``` <br />
 
+<img width="1917" height="952" alt="image" src="https://github.com/user-attachments/assets/616f0bce-bc7e-4bd5-a9d9-fdbf777c82bb" />
+
+- Finally, we will generate an attack map using Microsoft Sentinel. Navigate back to Microsoft Sentinel and under Threat Management, select Workbooks. Add a workbook, then edit and remove the prepopulated queries.
+  
+<img width="1915" height="950" alt="image" src="https://github.com/user-attachments/assets/8f1d6964-81a7-4d4a-88da-95a99a6cc24c" />
+
+- Next, please copy the contents of [map.json](https://drive.google.com/file/d/1HSY5VKASVtFuzwVQmmy5GAYn6YM-2-pv/view?usp=sharing). Select Add -> Add query and paste the contents of map.json in the Advanced Editor section of the query. Click Done Editing. 
+
+<img width="1916" height="947" alt="image" src="https://github.com/user-attachments/assets/26a50f99-36cf-4e7d-989e-e7af214e4d48" />
+
+- An attack map should be displayed on the screen. Select Save, name it Windows VM Attack Map, select the resource group, and click Save As. Congratulations, we have successfully pinpointed the location of all potential attackers due to our Honey Pot and Microsoft Sentinel (SIEM)!
+
+<img width="1916" height="948" alt="image" src="https://github.com/user-attachments/assets/bbb167ab-d5c4-4208-86f9-91651cc9988d" />
